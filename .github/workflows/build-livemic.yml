@@ -5,6 +5,10 @@ on:
       - "livemic/**"
       - ".github/workflows/build-livemic.yml"
   workflow_dispatch:
+  pull_request:
+    paths:
+      - "livemic/**"
+      - ".github/workflows/build-livemic.yml"
 
 permissions:
   contents: read
