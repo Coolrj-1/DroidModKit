@@ -1,0 +1,40 @@
+name: Build LiveMic debug APK
+on:
+  push:
+    paths:
+      - "livemic/**"
+      - ".github/workflows/build-livemic.yml"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "livemic/**"
+      - ".github/workflows/build-livemic.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Build debug APK
+        working-directory: livemic
+        run: gradle assembleDebug --no-daemon
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: livemic-debug-apk
+          path: livemic/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
